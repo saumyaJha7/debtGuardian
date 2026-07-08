@@ -83,46 +83,49 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative lg:ml-auto"
+            className="relative lg:ml-auto w-full max-w-md mx-auto"
           >
-            <div className="relative w-full max-w-lg mx-auto aspect-square md:aspect-[4/3] lg:aspect-square">
-              <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/10 to-transparent rounded-3xl transform -rotate-6 scale-105 transition-transform duration-700 hover:rotate-0"></div>
-              <div className="absolute inset-0 bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col justify-center items-center border border-gray-100 p-8 text-center">
-                <div className="w-24 h-24 bg-brand-bg-muted rounded-full flex items-center justify-center mb-6">
-                  <div className="w-16 h-16 bg-brand-primary text-white rounded-full flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                  </div>
+            {/* Background decorative rotation */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/10 to-transparent rounded-3xl transform -rotate-3 scale-102 pointer-events-none"></div>
+            
+            {/* Main Card */}
+            <div className="relative bg-white rounded-3xl shadow-xl border border-gray-100 p-8 text-center flex flex-col justify-center items-center overflow-hidden min-h-[360px] md:min-h-[400px]">
+              <div className="w-20 h-20 bg-brand-bg-muted rounded-full flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-brand-primary text-white rounded-full flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                 </div>
-                <h3 className="font-heading text-2xl font-bold text-brand-primary mb-3">Protected & Secure</h3>
-                <p className="text-gray-500 mb-6">Our legal experts shield you from harassment and negotiate on your behalf.</p>
-                <div className="flex -space-x-4">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className={`w-10 h-10 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-500 overflow-hidden`}>
-                      <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i+10}`} alt="User avatar" />
-                    </div>
-                  ))}
-                  <div className="w-10 h-10 rounded-full border-2 border-white bg-brand-secondary flex items-center justify-center text-xs font-bold text-white">
-                    +5k
-                  </div>
-                </div>
-                <p className="text-xs text-gray-400 mt-3">People legally protected</p>
               </div>
-              
-              {/* Floating Badge */}
-              <motion.div 
-                animate={{ y: [0, -10, 0] }}
-                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                className="absolute -bottom-6 -left-6 md:-left-12 bg-white p-4 rounded-2xl shadow-lg border border-gray-50 flex items-center gap-4"
-              >
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <CheckCircle2 className="text-green-600 h-6 w-6" />
+              <h3 className="font-heading text-2xl font-bold text-brand-primary mb-3">Protected & Secure</h3>
+              <p className="text-gray-500 text-sm md:text-base mb-6 max-w-xs leading-relaxed">
+                Our legal experts shield you from harassment and negotiate on your behalf.
+              </p>
+              <div className="flex -space-x-3 mb-3">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="w-9 h-9 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-500 overflow-hidden">
+                    <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i+10}`} alt="User avatar" />
+                  </div>
+                ))}
+                <div className="w-9 h-9 rounded-full border-2 border-white bg-brand-secondary flex items-center justify-center text-xs font-bold text-white">
+                  +5k
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-gray-800">Harassment Stopped</p>
-                  <p className="text-xs text-gray-500">Legal notices handled</p>
-                </div>
-              </motion.div>
+              </div>
+              <p className="text-xs text-gray-400">People legally protected</p>
             </div>
+            
+            {/* Floating Badge - repositioned to prevent overflowing screen */}
+            <motion.div 
+              animate={{ y: [0, -8, 0] }}
+              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+              className="absolute -bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:-left-8 lg:-left-12 bg-white p-3 md:p-4 rounded-2xl shadow-lg border border-gray-50 flex items-center gap-3 w-max max-w-[90vw]"
+            >
+              <div className="w-10 h-10 md:w-12 md:h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 flex-shrink-0">
+                <CheckCircle2 className="h-5 w-5 md:h-6 md:w-6" />
+              </div>
+              <div>
+                <p className="text-xs md:text-sm font-bold text-gray-800">Harassment Stopped</p>
+                <p className="text-[10px] md:text-xs text-gray-500">Legal notices handled</p>
+              </div>
+            </motion.div>
           </motion.div>
           
         </div>
