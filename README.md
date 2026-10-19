@@ -21,7 +21,7 @@ Expert legal help for personal loan defaults, credit card debt, recovery harassm
 
 ## 📖 About
 
-**Debt Guardian** is a legal consultancy platform that helps individuals in India fight debt distress the right way — through the law. Whether it's relentless recovery-agent calls, credit card traps, loan defaults, or confusing legal notices, Debt Guardian connects clients with advocates who stop harassment and negotiate fair settlements.
+**Debt Guardian** is a legal consultancy platform that helps individuals fight debt distress the right way — through the law. Whether it's relentless recovery-agent calls, credit card traps, loan defaults, or confusing legal notices, Debt Guardian connects clients with advocates who stop harassment and negotiate fair settlements.
 
 The platform pairs a high-conversion marketing site with authenticated client and admin workflows, and integrates subscription payments via Razorpay.
 
